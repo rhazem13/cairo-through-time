@@ -1,0 +1,19 @@
+{
+  "name": "cairo-time",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 4841 --strictPort --host 127.0.0.1",
+    "test": "node --test",
+    "build": "vite build",
+    "serve": "vite preview --port 4840 --strictPort --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@fontsource-variable/fustat": "^5.3.1",
+    "@fontsource/lalezar": "^5.3.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  }
+}

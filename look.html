@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf8"><title>look</title><style>body{margin:0;background:#222}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import { Stage } from './src/bank/stage.js'; import { W, H, G } from './src/bank/kit.js'; import { Brush } from './src/bank/brush.js';
+const q = new URLSearchParams(location.search), [f, n] = q.get('s').split('.'), M = await import(`./src/bank/${f}.js`), sc = M[n], s = new Stage(c), t0 = performance.now(), S = 1.2;
+const L = sc.layers.map(([fn, k]) => ({ tex: s.load(fn(S)), k })), sky = s.load(sc.sky(1)), fb = new Brush(420, 420, S, sc.boat.pal, 3); fb.boat(196, 384, 1.65, { crew: 2 }); const boat = s.load(fb.c); window.paint = performance.now() - t0;
+s.size(innerWidth, innerHeight); const vw = innerWidth / innerHeight * 940, X = +(q.get('x') ?? (sc.hero - vw * .38)), Q = [{ tex: sky, x: 0, y: .225, w: 1, h: .795 }]; for (const l of L) Q.push({ tex: l.tex, x: -X * l.k / vw, y: .245 - (H - G) / 940, w: W / vw, h: H / 940 });
+const go = t => { s.draw(Q, { line: .245, time: t / 1000, deep: sc.deep, shine: sc.shine, sun: sc.sun, boat: { tex: boat, x: .02, y: .085, w: 420 / vw, h: 420 / 940 } }); window.ready = 1; requestAnimationFrame(go); }; requestAnimationFrame(go);
+</script>

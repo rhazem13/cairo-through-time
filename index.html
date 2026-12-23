@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>القاهرة عبر الزمن</title>
+<meta name="description" content="رحلة بمركب على النيل، والقاهرة تتغير على الضفة من سنة ٦٤١ حتى الليلة. A boat trip on the Nile while Cairo changes on the bank, from 641 to tonight.">
+<meta name="theme-color" content="#0a1238">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<script>try{var l=localStorage.getItem('cairo-lang')||((navigator.language||'ar').slice(0,2)==='ar'?'ar':'en');document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr'}catch(e){}</script>
+</head>
+<body>
+<canvas id="river" tabindex="-1"></canvas>
+<div id="dusk" aria-hidden="true"></div>
+<div id="pins"></div>
+<header><h1></h1><nav><button id="btn-sources"></button><button id="btn-lang"></button><button id="btn-sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><path class="no" d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button></nav></header>
+<main><b id="year" aria-hidden="true"></b><div class="words" aria-live="polite"></div></main>
+<footer><button id="btn-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+<div id="years"><svg id="wave" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true"><path/></svg><div id="handle" role="slider" tabindex="0" aria-valuemin="641" aria-valuemax="2026"><svg viewBox="0 0 60 60" aria-hidden="true"><path class="hull" d="M4 45q26 9 52-4-6 15-15 15H18Q8 56 4 45z"/><path class="sail" d="M10 35Q30 24 41 1q11 21 3 36-17-4-34-2z"/></svg></div></div></footer>
+<dialog id="plate"></dialog>
+<dialog id="sources"></dialog>
+<div id="veil"><p></p></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
