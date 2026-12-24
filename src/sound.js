@@ -109,14 +109,16 @@ export function createSound(app) {
   let ctx = null, b, d, era = -1, lane = null, n = 0, next = 0, timer = 0, on = true, airs = [], lastYear = 0, lastTick = 0, lastTap = 0, event = 0; try { on = localStorage.getItem('cairo-sound') !== 'off'; } catch { /* private mode */ }
   function wake() { if (!on) return; if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ctx = new A(); b = band(ctx); d = desk(ctx); d.out.gain.value = 0; d.out.gain.linearRampToValueAtTime(.8, ctx.currentTime + 1.2); timer = setInterval(ahead, 70); } if (ctx.state === 'suspended' && !document.hidden) ctx.resume(); }
   for (const e of ['pointerdown', 'keydown']) addEventListener(e, wake, { capture: true }); // a browser lets a page sound only after a touch
-  document.addEventListener('visibilitychange', () => { if (!ctx) return; document.hidden ? ctx.suspend() : on && ctx.resume(); });
+  // the music plays on behind another tab; it stops only when the page itself is left
+  document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ahead(); else if (on && ctx.state !== 'running') ctx.resume(); });
+  addEventListener('pagehide', () => ctx?.suspend()); addEventListener('pageshow', () => { if (ctx && on) ctx.resume(); });
   /** The new era takes the tune from its first note while the last one dies away. */
   function change(i) {
     const now = ctx.currentTime, first = era < 0; era = i; if (lane) { const g = lane.gain; g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(0, now + 1.1); const old = lane; setTimeout(() => old.disconnect(), 5000); }
     lane = ctx.createGain(); lane.gain.setValueAtTime(first ? .3 : 0, now); lane.gain.linearRampToValueAtTime(LEVEL[i], now + .5); lane.connect(ERAS[i].old ? gramophone(ctx, b, d.music) : ERAS[i].trap ? d.dry : d.music); n = 0; next = now + (first ? .15 : .45); street(ERAS[i].air);
   }
   function ahead() {
-    if (ctx.state !== 'running' || !on) return; const want = app.intro ? 0 : app.chapter; if (want !== era && !(app.moving && !app.playing)) change(want); if (era < 0) return; if (next < ctx.currentTime - .2) next = ctx.currentTime + .05; while (next < ctx.currentTime + .6) next += bar(b, era, n++, next, lane); passers();
+    if (ctx.state !== 'running' || !on) return; const want = app.intro ? 0 : app.chapter; if (want !== era && !(app.moving && !app.playing)) change(want); if (era < 0) return; if (next < ctx.currentTime - .2) next = ctx.currentTime + .05; /* a hidden tab wakes only once a second, so write further ahead */ const far = document.hidden ? 3 : .6; while (next < ctx.currentTime + far) next += bar(b, era, n++, next, lane); passers();
   }
   // ---- the street: water, wind, a crowd, birds, hooves, trams, horns
   function street(a) {
